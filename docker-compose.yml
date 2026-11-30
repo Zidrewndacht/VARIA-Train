@@ -5,7 +5,7 @@ services:
   # This is used to create a Docker volume with source training data
   # to avoid constantly reading data slowly from the WSL2 host.
   # ======================================================================  data-sync:
-data-sync:
+  data-sync:
     image: alpine:latest
     # CRITICAL: Map the host env var into the dependency container.
     # Without this, `docker compose run rfdetr` only passes VARIA_SYNC_MODE 
