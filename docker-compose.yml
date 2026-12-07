@@ -51,8 +51,10 @@ services:
           # RF-DETR's format detector rigidly checks for train/valid annotations 
           # even when evaluating only the test split. Create empty dirs with the JSONs.
           mkdir -p /dest/train /dest/valid
-          cp /src/train/_annotations.coco.json /dest/train/ 2>/dev/null || true
-          cp /src/valid/_annotations.coco.json /dest/valid/ 2>/dev/null || true
+          # Fallback: if the evaluator only staged the test split (external datasets),
+          # duplicate the test annotations to satisfy RF-DETR's existence check.
+          cp /src/train/_annotations.coco.json /dest/train/ 2>/dev/null || cp /src/test/_annotations.coco.json /dest/train/
+          cp /src/valid/_annotations.coco.json /dest/valid/ 2>/dev/null || cp /src/test/_annotations.coco.json /dest/valid/
           touch /dest/.sync_mode_eval
         else
           echo "[data-sync] Syncing train+valid splits (train mode)."
